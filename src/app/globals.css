@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue-900: #1B2366;
+  --blue-700: #303A96;
+  --blue-500: #474B9F;
+  --blue-100: #EEF0FA;
+  --red-600: #EB2D2E;
+  --red-cta: #C81E24;
+  --red-700: #A5161B;
+  --red-light: #FF7A7B;
+  --ink: #1B2430;
+  --muted: #5F6B7A;
+  --line: #D9DEE6;
+  --bg: #FFFFFF;
+  --bg-alt: #F2F5F9;
+  --section-y: clamp(64px, 7.5vw, 108px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--blue-700);
+  outline-offset: 2px;
+}
+
+/* 1. Filet bicolore issu du logo (70% bleu / 30% rouge) */
+.brandline {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--blue-700) 0% 70%, var(--red-600) 70% 100%);
+}
+
+html[dir="rtl"] .brandline {
+  background: linear-gradient(270deg, var(--blue-700) 0% 70%, var(--red-600) 70% 100%);
+}
+
+/* 2. Trame plan technique subtile */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-light {
+  background-image:
+    linear-gradient(rgba(48, 58, 150, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 58, 150, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 3. Séparateur incliné entre section claire et section sombre */
+.section-slant {
+  clip-path: polygon(0 2.5vw, 100% 0, 100% calc(100% - 2.5vw), 0 100%);
+  padding-top: calc(var(--section-y) + 2vw);
+  padding-bottom: calc(var(--section-y) + 2vw);
+}
+
+@media (max-width: 768px) {
+  .section-slant {
+    clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%);
+    padding-top: calc(var(--section-y) + 16px);
+    padding-bottom: calc(var(--section-y) + 16px);
+  }
+}
+
+/* 4. Trait rouge court sous H2 */
+.section-title-bar::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background-color: var(--red-600);
+  margin-top: 14px;
+  border-radius: 2px;
+}
+
+/* 5. Bande défilante de logos (marquee accessible) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 6. Styles d'impression pour la plaquette / fiches */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
